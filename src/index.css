@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter Display"; src: url("./fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JBMono"; src: url("./fonts/jb400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter Display", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JBMono", ui-monospace, monospace;
+  --color-ink: #000000;
+  --color-slate: #17262f;
+  --color-steel: #44535c;
+  --color-mist: #edf2f5;
+  --color-sky: #cdeaff;
+  --color-sun: #ffea4b;
+  --color-leaf: #117e39;
+  --color-red: #c8322b;
+}
+
+html { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-sun); }
+.kin { font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; font-variation-settings: "opsz" 32; }
+.mono { font-family: var(--font-mono); letter-spacing: 0; font-variant-ligatures: none; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.1rem; font-family: var(--font-mono); font-size: 14px; transition: transform .2s, background .2s, color .2s; }
+.btn:hover { transform: translateY(-1px); }
+.dash { border-style: dashed; }
+@keyframes marq { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marq { animation: marq 55s linear infinite; }
+.marq:hover { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0 } }
+.caret { animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .marq, .caret { animation: none; } }
